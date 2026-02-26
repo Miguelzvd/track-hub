@@ -6,14 +6,13 @@ import type {
 } from "../types";
 import { CONSULTA_DETALHADA_URL, CONSULTA_URL } from "../config";
 
-const consultUrl = axios.create({ baseURL: CONSULTA_URL });
-const detailedConsultUrl = axios.create({ baseURL: CONSULTA_DETALHADA_URL });
+// Auth is handled server-side by Vercel proxy functions (api/tracking.ts, api/tracking-details.ts)
 
 export async function fetchTracking(
   codigo: string,
 ): Promise<TrackingApiResponse> {
-  const { data } = await consultUrl.post<TrackingApiResponse[]>(
-    `/?codigo=${encodeURIComponent(codigo)}`,
+  const { data } = await axios.post<TrackingApiResponse[]>(
+    `${CONSULTA_URL}?codigo=${encodeURIComponent(codigo)}`,
   );
 
   if (!Array.isArray(data) || data.length === 0) {
@@ -26,8 +25,8 @@ export async function fetchTracking(
 export async function fetchTrackingDetails(
   codigo: string,
 ): Promise<TrackingEvent[]> {
-  const { data } = await detailedConsultUrl.post<TrackingDetailApiResponse>(
-    `/?codigo=${encodeURIComponent(codigo)}`,
+  const { data } = await axios.post<TrackingDetailApiResponse>(
+    `${CONSULTA_DETALHADA_URL}?codigo=${encodeURIComponent(codigo)}`,
   );
 
   if (!data?.events) {
