@@ -9,7 +9,7 @@ export function useTrackings(codes: SavedCode[]) {
       queryKey: ["tracking", saved.codigo],
       queryFn: () => fetchTracking(saved.codigo),
       retry: 1,
-      staleTime: 1000 * 60 * 5, // 5 min
+      staleTime: 1000 * 60 * 5,
     })),
   });
 

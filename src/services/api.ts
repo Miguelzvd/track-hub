@@ -34,5 +34,5 @@ export async function fetchTrackingDetails(
     throw new Error("Resposta inválida da API");
   }
 
-  return data[0].events ?? [];
+  return data[0].response?.events ?? [];
 }

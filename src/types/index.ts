@@ -30,11 +30,16 @@ export interface TrackingEvent {
   category: TrackingCategory;
 }
 
-/** Wrapper returned by the detail endpoint: [{ success, count, events }] */
-export interface TrackingDetailApiResponse {
+/** Inner payload of the detail endpoint response */
+export interface TrackingDetailPayload {
   success: boolean;
   count: number;
   events: TrackingEvent[];
+}
+
+/** Wrapper returned by the detail endpoint: [{ response: { success, count, events } }] */
+export interface TrackingDetailApiResponse {
+  response: TrackingDetailPayload;
 }
 
 // ─── Local storage types ──────────────────────────────────────────────────────
