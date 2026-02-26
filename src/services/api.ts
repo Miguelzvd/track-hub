@@ -1,6 +1,6 @@
 import axios from "axios";
 import type {
-  TrackingApiResult,
+  TrackingApiResponse,
   TrackingDetailApiResponse,
   TrackingEvent,
 } from "../types";
@@ -11,8 +11,8 @@ const detailedConsultUrl = axios.create({ baseURL: CONSULTA_DETALHADA_URL });
 
 export async function fetchTracking(
   codigo: string,
-): Promise<TrackingApiResult> {
-  const { data } = await consultUrl.post<TrackingApiResult[]>(
+): Promise<TrackingApiResponse> {
+  const { data } = await consultUrl.post<TrackingApiResponse[]>(
     `/?codigo=${encodeURIComponent(codigo)}`,
   );
 
@@ -26,13 +26,13 @@ export async function fetchTracking(
 export async function fetchTrackingDetails(
   codigo: string,
 ): Promise<TrackingEvent[]> {
-  const { data } = await detailedConsultUrl.post<TrackingDetailApiResponse[]>(
+  const { data } = await detailedConsultUrl.post<TrackingDetailApiResponse>(
     `/?codigo=${encodeURIComponent(codigo)}`,
   );
 
-  if (!Array.isArray(data) || data.length === 0) {
+  if (!data?.events) {
     throw new Error("Resposta inválida da API");
   }
 
-  return data[0].response?.events ?? [];
+  return data.events;
 }

@@ -8,7 +8,7 @@ export interface EventoMaisRecente {
   destino?: string;
 }
 
-export interface TrackingApiResult {
+export interface TrackingApiResponse {
   codigo: string;
   status: string; // "found" | others
   success: boolean;
@@ -30,17 +30,14 @@ export interface TrackingEvent {
   category: TrackingCategory;
 }
 
-/** Inner payload of the detail endpoint response */
-export interface TrackingDetailPayload {
+/** Response returned by the detail endpoint: { success, count, events } */
+export interface TrackingApiResult {
   success: boolean;
   count: number;
   events: TrackingEvent[];
 }
 
-/** Wrapper returned by the detail endpoint: [{ response: { success, count, events } }] */
-export interface TrackingDetailApiResponse {
-  response: TrackingDetailPayload;
-}
+export type TrackingDetailApiResponse = TrackingApiResult;
 
 // ─── Local storage types ──────────────────────────────────────────────────────
 
@@ -67,7 +64,7 @@ export type TrackingCategory =
 
 export interface TrackingRow {
   saved: SavedCode;
-  result?: TrackingApiResult;
+  result?: TrackingApiResponse;
   status: TrackingStatus;
   category: TrackingCategory;
   isLoading: boolean;
